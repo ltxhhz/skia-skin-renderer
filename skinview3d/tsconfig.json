@@ -1,0 +1,21 @@
+{
+	"compilerOptions": {
+		"baseUrl": "src",
+		"outDir": "libs",
+		"allowJs": true,
+		"allowSyntheticDefaultImports": true,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"declaration": true,
+		"esModuleInterop": true,
+		"module": "nodenext",
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": false,
+		"target": "esnext",
+		"lib": [
+			"ES7"
+		]
+	},
+	"include": ["./src/**/*.ts"]
+}

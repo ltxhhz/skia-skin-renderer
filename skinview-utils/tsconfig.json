@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"module": "nodenext",
+		"target": "esnext",
+		"strict": true,
+		"declaration": true,
+		"moduleResolution": "nodenext",
+		"skipLibCheck": true,
+		"outDir": "build",
+		"lib": [
+			"ES7"
+		]
+	},
+	"include": [
+		"src"
+	]
+}
