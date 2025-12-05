@@ -1,0 +1,5 @@
+packages:
+  - skinview-utils
+  - skinview3d
+  - three.js
+  - skia-skin-renderer

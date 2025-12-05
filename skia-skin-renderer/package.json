@@ -1,0 +1,26 @@
+{
+  "name": "skia-skin-renderer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^24.10.1",
+    "koa": "^3.1.1",
+    "@koa/router": "^15.0.0",
+    "koa-static": "^5.0.0",
+    "skia-canvas": "^3.0.8",
+    "three-skia": "workspace:*",
+    "skinview3d": "workspace:*"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

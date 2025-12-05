@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Viewer 控制面板</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        .control-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input[type="number"], input[type="text"], button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        input[type="range"] {
+            width: 70%;
+            vertical-align: middle;
+        }
+        
+        .value-display {
+            display: inline-block;
+            width: 30%;
+            text-align: right;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .viewer-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        #skinViewer {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .presets {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .preset-btn {
+            background-color: #2196F3;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .preset-btn:hover {
+            background-color: #1976D2;
+        }
+        
+        .orbit-controls {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .orbit-controls h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .control-group {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .control-group:last-child {
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Skin Viewer 控制面板</h1>
+        
+        <div class="control-panel">
+            <div class="settings">
+                <div class="form-group">
+                    <label for="skinPath">皮肤文件路径:</label>
+                    <input type="text" id="skinPath" placeholder="E:\Games\skin\steve.png" value="E:\Games\skin\steve.png">
+                </div>
+                
+                <div class="form-group">
+                    <label for="width">宽度:</label>
+                    <input type="number" id="width" value="300" min="100" max="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="height">高度:</label>
+                    <input type="number" id="height" value="300" min="100" max="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fov">视野 (FOV):</label>
+                    <input type="range" id="fov" min="10" max="120" value="50">
+                    <span id="fovValue">50</span>°
+                </div>
+                
+                <div class="form-group">
+                    <label for="zoom">缩放 (Zoom):</label>
+                    <input type="range" id="zoom" min="0.1" max="2" step="0.01" value="0.9">
+                    <span id="zoomValue">0.9</span>
+                </div>
+            </div>
+            
+            <div class="camera-controls">
+                <div class="form-group">
+                    <label for="cameraX">相机 X 坐标:</label>
+                    <input type="number" id="cameraX" value="20" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cameraY">相机 Y 坐标:</label>
+                    <input type="number" id="cameraY" value="2" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cameraZ">相机 Z 坐标:</label>
+                    <input type="number" id="cameraZ" value="20" step="0.1">
+                </div>
+            </div>
+        </div>
+        
+        <button id="renderBtn">渲染皮肤</button>
+        
+        <div class="presets">
+            <button class="preset-btn" data-preset="front">正面视角</button>
+            <button class="preset-btn" data-preset="back">背面视角</button>
+            <button class="preset-btn" data-preset="side">侧面视角</button>
+            <button class="preset-btn" data-preset="top">顶部视角</button>
+        </div>
+        
+        <div class="orbit-controls">
+            <h3>Orbit Controls</h3>
+            <div class="control-row">
+                <div class="control-group">
+                    <label>旋转 Y 轴:</label>
+                    <button id="rotateLeft">左转</button>
+                    <button id="rotateRight">右转</button>
+                </div>
+                <div class="control-group">
+                    <label>旋转 X 轴:</label>
+                    <button id="rotateUp">上转</button>
+                    <button id="rotateDown">下转</button>
+                </div>
+                <div class="control-group">
+                    <label>重置视角:</label>
+                    <button id="resetView">重置</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="viewer-container">
+            <img id="skinViewer" alt="Skin Viewer">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const renderBtn = document.getElementById('renderBtn');
+            const skinViewer = document.getElementById('skinViewer');
+            const presetButtons = document.querySelectorAll('.preset-btn');
+            
+            // FOV 和 Zoom 显示更新
+            document.getElementById('fov').addEventListener('input', function() {
+                document.getElementById('fovValue').textContent = this.value;
+                renderSkin();
+            });
+            
+            document.getElementById('zoom').addEventListener('input', function() {
+                document.getElementById('zoomValue').textContent = this.value;
+                renderSkin();
+            });
+            
+            // 渲染皮肤
+            function renderSkin() {
+                const params = new URLSearchParams({
+                    skinPath: document.getElementById('skinPath').value,
+                    width: document.getElementById('width').value,
+                    height: document.getElementById('height').value,
+                    cameraX: document.getElementById('cameraX').value,
+                    cameraY: document.getElementById('cameraY').value,
+                    cameraZ: document.getElementById('cameraZ').value,
+                    fov: document.getElementById('fov').value,
+                    zoom: document.getElementById('zoom').value
+                });
+                
+                skinViewer.src = `/render?${params}`;
+            }
+            
+            // 预设视角
+            function setPreset(preset) {
+                switch(preset) {
+                    case 'front':
+                        document.getElementById('cameraX').value = 20;
+                        document.getElementById('cameraY').value = 2;
+                        document.getElementById('cameraZ').value = 20;
+                        break;
+                    case 'back':
+                        document.getElementById('cameraX').value = -20;
+                        document.getElementById('cameraY').value = 2;
+                        document.getElementById('cameraZ').value = -20;
+                        break;
+                    case 'side':
+                        document.getElementById('cameraX').value = 20;
+                        document.getElementById('cameraY').value = 2;
+                        document.getElementById('cameraZ').value = 0;
+                        break;
+                    case 'top':
+                        document.getElementById('cameraX').value = 0;
+                        document.getElementById('cameraY').value = 30;
+                        document.getElementById('cameraZ').value = 0;
+                        break;
+                }
+                renderSkin();
+            }
+            
+            // Orbit Controls 功能模拟
+            document.getElementById('rotateLeft').addEventListener('click', () => {
+                let x = parseFloat(document.getElementById('cameraX').value);
+                let z = parseFloat(document.getElementById('cameraZ').value);
+                let angle = Math.atan2(z, x) - 0.2;
+                let radius = Math.sqrt(x*x + z*z);
+                document.getElementById('cameraX').value = (Math.cos(angle) * radius).toFixed(1);
+                document.getElementById('cameraZ').value = (Math.sin(angle) * radius).toFixed(1);
+                renderSkin();
+            });
+            
+            document.getElementById('rotateRight').addEventListener('click', () => {
+                let x = parseFloat(document.getElementById('cameraX').value);
+                let z = parseFloat(document.getElementById('cameraZ').value);
+                let angle = Math.atan2(z, x) + 0.2;
+                let radius = Math.sqrt(x*x + z*z);
+                document.getElementById('cameraX').value = (Math.cos(angle) * radius).toFixed(1);
+                document.getElementById('cameraZ').value = (Math.sin(angle) * radius).toFixed(1);
+                renderSkin();
+            });
+            
+            document.getElementById('rotateUp').addEventListener('click', () => {
+                let y = parseFloat(document.getElementById('cameraY').value);
+                if (y < 25) {
+                    document.getElementById('cameraY').value = (y + 1).toFixed(1);
+                    renderSkin();
+                }
+            });
+            
+            document.getElementById('rotateDown').addEventListener('click', () => {
+                let y = parseFloat(document.getElementById('cameraY').value);
+                if (y > -5) {
+                    document.getElementById('cameraY').value = (y - 1).toFixed(1);
+                    renderSkin();
+                }
+            });
+            
+            document.getElementById('resetView').addEventListener('click', () => {
+                document.getElementById('cameraX').value = 20;
+                document.getElementById('cameraY').value = 2;
+                document.getElementById('cameraZ').value = 20;
+                document.getElementById('fov').value = 50;
+                document.getElementById('zoom').value = 0.9;
+                document.getElementById('fovValue').textContent = '50';
+                document.getElementById('zoomValue').textContent = '0.9';
+                renderSkin();
+            });
+            
+            // 事件监听器
+            renderBtn.addEventListener('click', renderSkin);
+            
+            presetButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setPreset(btn.dataset.preset);
+                });
+            });
+            
+            // 初始化加载默认皮肤
+            renderSkin();
+        });
+    </script>
+</body>
+</html>
